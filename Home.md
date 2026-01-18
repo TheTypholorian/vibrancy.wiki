@@ -1,1 +1,1 @@
-Pages:
+This wiki is for both mod developers and resource pack creators who want to add Vibrancy compat in their mods. Look at the sidebar for navigation.
