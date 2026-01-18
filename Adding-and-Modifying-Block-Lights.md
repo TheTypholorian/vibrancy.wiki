@@ -1,3 +1,5 @@
+This is a 3.0.0 feature, and does not exist in older versions.
+
 Block light info is managed by resources, so you can create and modify them with just a resource pack. Having block light info in a resource pack without Vibrancy installed will not cause any errors, so you don't need to have it separate.
 
 Block light infos are stored as .json values under the `rtx/block_lights/` folder in `assets/namespace/`. There are then two folders below that, `by_block` and `by_tag`. Putting a json in `by_block` will assign it to the block of that namespace and id. Putting it under `by_tag` will apply to all blocks in that tag. It looks up the tag every time you join a world, so if a server modifies the tag, then those changes will apply here.
