@@ -4,6 +4,14 @@ Block light info is managed by resources, so you can create and modify them with
 
 Block light infos are stored as .json values under the `rtx/block_lights/` folder in `assets/namespace/`. There are then two folders below that, `by_block` and `by_tag`. Putting a json in `by_block` will assign it to the block of that namespace and id. Putting it under `by_tag` will apply to all blocks in that tag. It looks up the tag every time you join a world, so if a server modifies the tag, then those changes will apply here.
 
+If you want to remove a Vibrancy light from another pack for whatever reason, just make the json's contents be
+```json
+{
+  "enabled": false
+}
+```
+It's a hardcoded check and will just throw away the block light completely, so you don't need to worry about performance.
+
 # State Functions
 
 An important feature of the block light info system is the block state property dependent values (that's a mouthful). These are called State Functions. All values in block lights are state functions, except for the `type` field. 
@@ -41,7 +49,9 @@ to just this:
 "key": value
 ```
 
-# Raytraced Point
+# Types
+
+## Raytraced Point
 
 Raytraced Point lights are lights with proper shadows, and variable radius. Examples are torches, lanterns, copper bulbs, etc.
 
@@ -57,7 +67,7 @@ Their `type` value is `vibrancy:raytraced_point`. They have 5 fields:
 
 **Enabled** is a true/false field, and is primarily meant to be a complex State Function, so blocks like campfires that can be turned off won't have block lights when turned off. It defaults to true if not specified.
 
-# Subtle Lights
+## Subtle Lights
 
 Subtle Lights are small lights with a 4 block radius, and no shadows. They are very cheap, and meant for background blocks like glow berries and lava.
 
